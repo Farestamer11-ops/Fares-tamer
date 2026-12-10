@@ -1,0 +1,144 @@
+/* ==========================================================
+   ملف التنسيق - بحث التجارة الإلكترونية
+   غيّر الألوان وأحجام الخط من المتغيرات هنا في الأول فقط
+   ========================================================== */
+
+:root {
+  /* ---------- الألوان ---------- */
+  --color-bg: #f7f5f0;          /* خلفية الصفحة */
+  --color-page: #ffffff;        /* خلفية الأقسام */
+  --color-text: #1d2430;        /* لون النص */
+  --color-muted: #5b6573;       /* لون النص الخفيف (رقم الصفحة) */
+  --color-accent: #b8863b;      /* اللون الذهبي (العناوين والخطوط) */
+  --color-line: #e3ddd0;        /* لون الحدود */
+  --color-cover-bg: #14161a;    /* خلفية الغلاف */
+  --color-cover-text: #dbe9f4;  /* نص الغلاف */
+
+  /* ---------- أحجام الخط ---------- */
+  --fs-body: 18px;       /* النص العادي */
+  --fs-h1: 3.2rem;       /* عنوان الغلاف */
+  --fs-h2: 1.7rem;       /* عنوان كل صفحة */
+  --fs-h3: 1.2rem;       /* العناوين الفرعية */
+  --fs-name: 1.8rem;     /* اسم الطالب */
+  --fs-id: 1.6rem;       /* الرقم الجامعي */
+  --fs-cover-small: 1.05rem; /* نصوص الغلاف الصغيرة */
+  --fs-pageno: 0.85rem;  /* رقم الصفحة */
+
+  /* ---------- الخطوط ---------- */
+  --font-heading: "Amiri", "Traditional Arabic", serif;
+  --font-body: "Cairo", "Segoe UI", Tahoma, sans-serif;
+}
+
+/* الوضع الداكن */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #101216;
+    --color-page: #181b21;
+    --color-text: #e8ebf0;
+    --color-muted: #a3acba;
+    --color-line: #2b303a;
+  }
+}
+
+/* ---------- أساسيات ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 2;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+
+a { color: var(--color-accent); }
+
+/* ---------- الغلاف ---------- */
+.cover {
+  background: var(--color-cover-bg);
+  color: var(--color-cover-text);
+  text-align: center;
+  padding: 56px 24px;
+  border-radius: 6px;
+  margin-bottom: 32px;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cover .rule { border: 0; border-top: 2px solid var(--color-accent); margin: 0; }
+.cover .rule.short { width: 60px; margin: 16px auto; }
+.cover .label { font-size: var(--fs-cover-small); margin: 20px 0; }
+.cover .sub { font-size: var(--fs-cover-small); opacity: .85; margin: 0; }
+.cover h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 8vw, var(--fs-h1));
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+.cover .dots { color: var(--color-accent); letter-spacing: 12px; margin: 28px 0; }
+.cover .name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-name);
+  font-weight: 700;
+  margin: 4px 0 16px;
+}
+.cover .id {
+  font-size: var(--fs-id);
+  font-weight: 700;
+  direction: ltr;
+  margin: 4px 0 0;
+}
+
+/* ---------- الأقسام ---------- */
+.sheet {
+  background: var(--color-page);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 32px 28px;
+  margin-bottom: 24px;
+}
+.sheet h2 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--color-accent);
+  line-height: 1.6;
+}
+.sheet h3 {
+  font-size: var(--fs-h3);
+  margin: 24px 0 4px;
+  color: var(--color-accent);
+}
+.sheet p { margin: 8px 0; max-width: 68ch; }
+.sheet ol, .sheet ul { padding-inline-start: 24px; margin: 8px 0; }
+.sheet li { margin: 4px 0; }
+
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+.pageno {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: var(--fs-pageno);
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-line);
+}
+
+/* ---------- الموبايل ---------- */
+@media (max-width: 480px) {
+  :root { --fs-body: 17px; --fs-h2: 1.5rem; }
+  .sheet { padding: 24px 18px; }
+}
+
+/* ---------- الطباعة ---------- */
+@media print {
+  body { background: #fff; color: #000; }
+  .sheet, .cover { break-inside: avoid; border-color: #ccc; }
+  .cover { min-height: auto; }
+}
